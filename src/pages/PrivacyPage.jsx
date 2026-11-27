@@ -1,29 +1,37 @@
 import { Link } from "react-router-dom";
+import { useDocumentMeta } from "../hooks/useDocumentMeta";
 
 export default function PrivacyPage() {
+  useDocumentMeta(
+    "Privacy Policy – Song",
+    "Song Privacy Policy – how we handle your data, audio streaming, and account information."
+  );
   return (
     <div
       style={{
-        minHeight: "100vh",
-        background: "var(--bg-void, #0a0a0a)",
+        height: "100%",
+        width: "100%",
+        background: "var(--bg-void, #000000)",
         color: "#e5e5e5",
         overflowY: "auto",
-        padding: "40px 20px 80px",
-        fontFamily: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        overflowX: "hidden",
+        paddingTop: "env(safe-area-inset-top)",
+        paddingBottom: "calc(32px + env(safe-area-inset-bottom))",
+        fontFamily: "var(--font-sans)",
       }}
     >
-      <div style={{ maxWidth: "720px", margin: "0 auto" }}>
+      <div className="page-container page-container--narrow">
         {/* Back link */}
         <Link
           to="/"
+          className="text-body-sm"
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: "6px",
             color: "#888",
-            fontSize: "14px",
             textDecoration: "none",
-            marginBottom: "32px",
+            marginBottom: "28px",
             transition: "color 0.2s",
           }}
           onMouseEnter={(e) => (e.target.style.color = "#fff")}
@@ -32,18 +40,10 @@ export default function PrivacyPage() {
           ← Back to Song
         </Link>
 
-        <h1
-          style={{
-            fontSize: "clamp(1.8rem, 5vw, 2.5rem)",
-            fontWeight: 800,
-            color: "#ffffff",
-            marginBottom: "8px",
-            fontFamily: "Syne, sans-serif",
-          }}
-        >
+        <h1 className="heading-page" style={{ color: "#ffffff", marginBottom: "8px" }}>
           Privacy Policy
         </h1>
-        <p style={{ fontSize: "13px", color: "#666", marginBottom: "48px" }}>
+        <p className="text-meta" style={{ color: "#888", marginBottom: "var(--header-gap)" }}>
           Last updated: October 2026 &nbsp;|&nbsp; Effective: October 2026
         </p>
 
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
 
         <Section title="2. Data We Collect">
           <p>We collect only the minimum data necessary to provide the service:</p>
-          <ul>
+          <ul style={{ listStyleType: "disc", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <li>
               <strong style={{ color: "#fff" }}>Account information</strong>: Email address and
               username (used for authentication via Supabase).
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="3. Data We Do NOT Collect">
-          <ul>
+          <ul style={{ listStyleType: "disc", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <li>We do NOT use Google Analytics, Facebook Pixel, or advertising trackers.</li>
             <li>We do NOT sell, rent, or share your data with advertisers.</li>
             <li>We do NOT track your listening habits for advertising profiling.</li>
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
         <Section title="4. Audio Streaming">
           <p>
             Song fetches audio stream URLs on-demand from JioSaavn's public CDN (
-            <code style={{ color: "#aaa", fontSize: "13px" }}>*.saavncdn.com</code>). These
+            <code className="wrap-anywhere" style={{ color: "#aaa", fontSize: "13px", fontFamily: "var(--font-mono)" }}>*.saavncdn.com</code>). These
             requests are proxied through our backend API. No audio content is stored on our
             servers. Your IP address may be visible to CDN nodes during playback, as with any
             web-based audio player.
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
 
         <Section title="5. Third-Party Services">
           <p>We use the following third-party services:</p>
-          <ul>
+          <ul style={{ listStyleType: "disc", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <li>
               <strong style={{ color: "#fff" }}>Supabase</strong>: Authentication and database
               storage.
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="7. Your Rights">
-          <ul>
+          <ul style={{ listStyleType: "disc", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px" }}>
             <li>Access, correct, or delete your personal data.</li>
             <li>Withdraw consent at any time by deleting your account.</li>
             <li>Lodge a complaint with a data protection authority.</li>
@@ -152,10 +152,10 @@ export default function PrivacyPage() {
         </Section>
 
         <p
+          className="text-meta"
           style={{
-            marginTop: "64px",
-            fontSize: "12px",
-            color: "#444",
+            marginTop: "48px",
+            color: "#666",
             textAlign: "center",
           }}
         >
@@ -169,23 +169,20 @@ export default function PrivacyPage() {
 /* ── Section helper ──────────────────────────────────────────────────────── */
 function Section({ title, children }) {
   return (
-    <section style={{ marginBottom: "36px" }}>
+    <section style={{ marginBottom: "var(--section-gap)" }}>
       <h2
+        className="heading-section"
         style={{
-          fontSize: "1.05rem",
-          fontWeight: 700,
-          color: "#ff4d4d",
+          color: "var(--accent)",
           marginBottom: "12px",
-          fontFamily: "Syne, sans-serif",
         }}
       >
         {title}
       </h2>
       <div
+        className="text-body wrap-anywhere"
         style={{
-          fontSize: "15px",
           color: "#bbb",
-          lineHeight: "1.75",
           display: "flex",
           flexDirection: "column",
           gap: "10px",

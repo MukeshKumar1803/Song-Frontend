@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { saavnToSong } from "../utils/saavn";
 import api from "../utils/api";
+import { toast } from "./toastStore";
 import { resumeAudioSession, nudgeVolume, startNudgeHeartbeat, stopNudgeHeartbeat, requestWakeLock, releaseWakeLock, registerRecoveryCallback } from "../utils/audioSession";
 
 const MAX_HISTORY = 50;
@@ -478,6 +479,7 @@ export const usePlayerStore = create((set, get) => ({
       if (!url) {
         console.warn("No Saavn URL for:", song.title);
         set({ saavnUnavailable: true, isPlaying: false });
+        toast.error(`Stream unavailable for "${song.title}"`);
         return;
       }
       playAudio(url, get().savedProgress);
@@ -485,6 +487,7 @@ export const usePlayerStore = create((set, get) => ({
       if (loadId !== _currentLoadId) return;
       console.warn("Saavn resolve error:", err.message);
       set({ saavnUnavailable: true, isPlaying: false });
+      toast.error(`Stream unavailable for "${song.title}"`);
     });
 
     // Pre-resolve download URLs for queued songs (critical for iOS background)
@@ -618,6 +621,7 @@ export const usePlayerStore = create((set, get) => ({
     const q = [...get().queue, song];
     set({ queue: q });
     saveSession({ currentSong: get().currentSong, queue: q, progress: get().progress, history: get().history, stationId: get().stationId });
+    toast.success(`Added "${song.title}" to queue`);
     // Pre-resolve if library song without downloadUrl
     if (!song.downloadUrl?.length) preResolveQueueUrls(get);
   },
@@ -625,13 +629,16 @@ export const usePlayerStore = create((set, get) => ({
     const q = [song, ...get().queue];
     set({ queue: q });
     saveSession({ currentSong: get().currentSong, queue: q, progress: get().progress, history: get().history, stationId: get().stationId });
+    toast.success(`Playing "${song.title}" next`);
     // Pre-resolve if library song without downloadUrl
     if (!song.downloadUrl?.length) preResolveQueueUrls(get);
   },
   removeFromQueue: (index) => {
+    const removed = get().queue[index];
     const q = get().queue.filter((_, i) => i !== index);
     set({ queue: q });
     saveSession({ currentSong: get().currentSong, queue: q, progress: get().progress, history: get().history, stationId: get().stationId });
+    toast.info(removed?.title ? `Removed "${removed.title}" from queue` : "Removed from queue");
   },
   moveQueueItem: (from, to) => {
     const q = [...get().queue];
@@ -642,8 +649,14 @@ export const usePlayerStore = create((set, get) => ({
   clearQueue: () => {
     set({ queue: [], stationId: null });
     saveSession({ currentSong: get().currentSong, queue: [], progress: get().progress, history: get().history, stationId: null });
+    toast.info("Queue cleared");
   },
-  toggleAutoQueue: () => set(s => { const v = !s.autoQueue; localStorage.setItem("autoQueue", v); return { autoQueue: v }; }),
+  toggleAutoQueue: () => set(s => {
+    const v = !s.autoQueue;
+    localStorage.setItem("autoQueue", v);
+    toast.info(v ? "Auto-queue enabled" : "Auto-queue disabled");
+    return { autoQueue: v };
+  }),
 }));
 
 // ── Register recovery callback with audioSession ──────────────

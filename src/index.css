@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -11,30 +10,84 @@
   --text-muted: rgba(255, 255, 255, 0.4);
   --border-thin: rgba(255, 255, 255, 0.15);
   --border-stitch: rgba(255, 255, 255, 0.2);
-  
+  --accent: #ff4d4d;
+
   /* Effects */
   --glass-blur: blur(24px);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
   --stitch-pattern: dashed 0.5px;
-  
+
   /* Dimensions */
   --player-height: 90px;
   --sidebar-width: 240px;
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-display: clamp(1.75rem, 3.5vw, 2.25rem);
+  --leading-display: 1.15;
+  --text-hero: clamp(1.75rem, 4.5vw, 2.75rem);
+  --leading-hero: 1.1;
+  --text-h2: clamp(1.125rem, 2vw, 1.375rem);
+  --leading-h2: 1.3;
+  --text-body: 0.9375rem;
+  --leading-body: 1.6;
+  --text-body-sm: 0.875rem;
+  --leading-body-sm: 1.45;
+  --text-meta: 0.75rem;
+  --leading-meta: 1.4;
+  --text-eyebrow: 0.6875rem;
+  --leading-eyebrow: 1.4;
+  --text-watermark: clamp(2.75rem, 12vw, 5rem);
+
+  /* Layout & Spacing */
+  --page-max-width: 1200px;
+  --page-narrow-width: 680px;
+  --page-pad-x: clamp(16px, 3vw, 32px);
+  --page-pad-y: clamp(20px, 3vw, 32px);
+  --header-gap: clamp(24px, 4vw, 36px);
+  --section-gap: clamp(24px, 4vw, 40px);
+  --card-pad: clamp(16px, 3vw, 24px);
+  --radius-card: 20px;
+  --radius-control: 12px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+  }
 
-html, body, #root {
-  height: 100%;
-  background: var(--bg-void);
-  color: var(--text-primary);
-  font-family: 'Outfit', sans-serif;
-  overflow: hidden;
-  transition: background 0.3s ease, color 0.3s ease;
+  input, textarea, [contenteditable="true"], [contenteditable="true"] * {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: var(--leading-body);
+    overflow: hidden;
+    overscroll-behavior: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, p, ul, ol {
+    margin: 0;
+  }
+
+  button, input {
+    font-family: inherit;
+  }
 }
 
 /* Scrollbar */
@@ -63,30 +116,123 @@ html, body, #root {
 .spin { animation: spin 1s linear infinite; }
 .pulse { animation: pulse 0.8s ease-in-out infinite; transform-origin: bottom; }
 
-/* Glassmorphism */
-.glass {
-  background: var(--bg-glass);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-thin);
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-thin);
+  }
+
+  /* Stitched Aesthetic */
+  .stitch-border { border: var(--stitch-pattern) var(--border-stitch); }
+  .stitch-top { border-top: var(--stitch-pattern) var(--border-stitch); }
+  .stitch-bottom { border-bottom: var(--stitch-pattern) var(--border-stitch); }
+  .stitch-left { border-left: var(--stitch-pattern) var(--border-stitch); }
+  .stitch-right { border-right: var(--stitch-pattern) var(--border-stitch); }
+
+  /* Layout Containers */
+  .page-container {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--page-pad-y) var(--page-pad-x);
+  }
+
+  .page-container--narrow {
+    max-width: var(--page-narrow-width);
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin-bottom: var(--header-gap);
+  }
+
+  /* Typography */
+  .font-syne { font-family: var(--font-display); }
+  .font-outfit { font-family: var(--font-sans); }
+
+  .heading-page {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .heading-hero {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    line-height: var(--leading-hero);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .heading-section {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: var(--leading-h2);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    line-height: var(--leading-eyebrow);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .text-body {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .text-body-sm {
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+  }
+
+  .text-meta {
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+    letter-spacing: 0.03em;
+  }
+
+  .empty-watermark {
+    font-family: var(--font-display);
+    font-size: var(--text-watermark);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .truncate-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .wrap-anywhere {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
 }
-
-/* Stitched Aesthetic */
-.stitch-border {
-  border: var(--stitch-pattern) var(--border-stitch);
-}
-
-.stitch-top { border-top: var(--stitch-pattern) var(--border-stitch); }
-.stitch-bottom { border-bottom: var(--stitch-pattern) var(--border-stitch); }
-.stitch-left { border-left: var(--stitch-pattern) var(--border-stitch); }
-.stitch-right { border-right: var(--stitch-pattern) var(--border-stitch); }
-
-/* Typography */
-.font-syne { font-family: 'Syne', sans-serif; }
-.font-outfit { font-family: 'Outfit', sans-serif; }
 
 /* Custom Inputs */
 input[type="range"] {
   accent-color: currentColor;
   cursor: pointer;
-}
+}

@@ -2,29 +2,91 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Privacy Policy – Song</title>
     <meta name="description" content="Song Privacy Policy – how we handle your data, audio streaming, and account information." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: #0a0a0a;
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        font-family: 'Outfit', sans-serif;
+        font-size: 16px;
+        background: #000000;
         color: #e5e5e5;
-        line-height: 1.7;
-        padding: 40px 20px 80px;
+        line-height: 1.6;
+        overflow-x: hidden;
       }
-      .container { max-width: 720px; margin: 0 auto; }
-      h1 { font-size: 2rem; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
-      .meta { font-size: 13px; color: #888; margin-bottom: 40px; }
-      h2 { font-size: 1.15rem; font-weight: 700; color: #ff4d4d; margin: 36px 0 10px; }
-      p { font-size: 15px; color: #ccc; margin-bottom: 12px; }
-      ul { padding-left: 20px; margin-bottom: 12px; }
-      li { font-size: 15px; color: #ccc; margin-bottom: 6px; }
-      a { color: #ff4d4d; text-decoration: none; }
+      .container {
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: clamp(20px, 3vw, 32px) clamp(16px, 3vw, 32px) 64px;
+      }
+      h1 {
+        font-family: 'Syne', sans-serif;
+        font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+        margin-bottom: 8px;
+        overflow-wrap: anywhere;
+      }
+      .meta {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        letter-spacing: 0.03em;
+        color: #888;
+        margin-bottom: clamp(24px, 4vw, 36px);
+      }
+      h2 {
+        font-family: 'Syne', sans-serif;
+        font-size: clamp(1.125rem, 2vw, 1.375rem);
+        line-height: 1.3;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #ff4d4d;
+        margin: clamp(24px, 4vw, 40px) 0 12px;
+        overflow-wrap: anywhere;
+      }
+      p, li {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: #bbb;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+      }
+      ul {
+        padding-left: 20px;
+        margin-bottom: 12px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        color: #aaa;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: #ff4d4d;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
       a:hover { text-decoration: underline; }
-      .back { display: inline-block; margin-bottom: 32px; font-size: 14px; color: #888; }
-      .back:hover { color: #fff; }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 28px;
+        font-size: 0.875rem;
+        line-height: 1.45;
+        color: #888;
+      }
+      .back:hover { color: #fff; text-decoration: none; }
     </style>
   </head>
   <body>
@@ -87,7 +149,7 @@
       <h2>11. Contact</h2>
       <p>For any privacy-related questions, please contact us via the app's settings page or through our GitHub repository.</p>
 
-      <p style="margin-top:48px; font-size:12px; color:#555;">&copy; <script>document.write(new Date().getFullYear())</script> Song. All rights reserved.</p>
+      <p class="meta" style="margin-top:48px; color:#666; text-align:center;">&copy; <script>document.write(new Date().getFullYear())</script> Song. All rights reserved.</p>
     </div>
   </body>
 </html>

@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import api from "../utils/api";
+import api, { getApiErrorMessage } from "../utils/api";
+import { toast } from "./toastStore";
 
 // ── Local Persistence ────────────────────────────────────────
 const saveLibraryLocal = (state) => {
@@ -49,6 +50,7 @@ export const useLibraryStore = create((set, get) => ({
       saveLibraryLocal(get());
     } catch (err) {
       console.error("Failed to load library:", err);
+      toast.error(getApiErrorMessage(err, "Failed to load your library"));
     }
   },
 
@@ -81,22 +83,29 @@ export const useLibraryStore = create((set, get) => ({
         thumbnail_url: song.thumbnail,
         duration_seconds: song.duration,
       });
+      toast.success(`Liked "${song.title}"`);
     } catch (err) {
       set(s => ({ likedSongs: s.likedSongs.filter(s => s.id !== song.id) }));
+      saveLibraryLocal(get());
       console.error("Failed to like song:", err);
+      toast.error(getApiErrorMessage(err, "Failed to like song"));
     }
   },
 
   unlikeSong: async (id) => {
     const prev = get().likedSongs;
+    const target = prev.find(s => s.id === id);
     set(s => ({ likedSongs: s.likedSongs.filter(s => s.id !== id) }));
     saveLibraryLocal(get());
 
     try {
       await api.delete(`/api/library/liked/${id}`);
+      toast.info(target?.title ? `Removed "${target.title}" from Liked` : "Removed from Liked Songs");
     } catch (err) {
       set({ likedSongs: prev });
+      saveLibraryLocal(get());
       console.error("Failed to unlike song:", err);
+      toast.error(getApiErrorMessage(err, "Failed to unlike song"));
     }
   },
 
@@ -110,38 +119,61 @@ export const useLibraryStore = create((set, get) => ({
   },
 
   // ── Playlists ──────────────────────────────────────────────
-  createPlaylist: async (name, description = "") => {
-    const { data } = await api.post("/api/library/playlists", { name, description });
-    set(s => ({ playlists: [data.playlist, ...s.playlists] }));
-    saveLibraryLocal(get());
-    return data.playlist;
+  createPlaylist: async (name, description = "", options = {}) => {
+    const { silent = false } = options;
+    try {
+      const { data } = await api.post("/api/library/playlists", { name, description });
+      set(s => ({ playlists: [data.playlist, ...s.playlists] }));
+      saveLibraryLocal(get());
+      if (!silent) toast.success(`Created "${data.playlist.name}"`);
+      return data.playlist;
+    } catch (err) {
+      if (!silent) toast.error(getApiErrorMessage(err, "Failed to create collection"));
+      throw err;
+    }
   },
 
   deletePlaylist: async (id) => {
-    set(s => ({ playlists: s.playlists.filter(p => p.id !== id) }));
+    const prev = get().playlists;
+    const prevSongs = get().playlistSongs;
+    const target = prev.find(p => p.id === id);
+    const nextSongs = { ...prevSongs };
+    delete nextSongs[id];
+    set({ playlists: prev.filter(p => p.id !== id), playlistSongs: nextSongs });
     saveLibraryLocal(get());
     try {
       await api.delete(`/api/library/playlists/${id}`);
+      toast.success(target?.name ? `Deleted "${target.name}"` : "Collection deleted");
     } catch (err) {
+      set({ playlists: prev, playlistSongs: prevSongs });
+      saveLibraryLocal(get());
       console.error("Failed to delete playlist:", err);
+      toast.error(getApiErrorMessage(err, "Failed to delete collection"));
+      throw err;
     }
   },
 
   // ── Playlist Songs ─────────────────────────────────────────
   loadPlaylistSongs: async (playlistId) => {
-    const { data } = await api.get(`/api/library/playlists/${playlistId}/songs`);
-    const standardized = data.songs.map(s => ({
-      id: s.saavn_id,
-      title: s.title,
-      artist: s.artist,
-      thumbnail: s.thumbnail_url,
-      duration: s.duration_seconds,
-      source: "saavn",
-    }));
-    set(s => ({ playlistSongs: { ...s.playlistSongs, [playlistId]: standardized } }));
+    try {
+      const { data } = await api.get(`/api/library/playlists/${playlistId}/songs`);
+      const standardized = data.songs.map(s => ({
+        id: s.saavn_id,
+        title: s.title,
+        artist: s.artist,
+        thumbnail: s.thumbnail_url,
+        duration: s.duration_seconds,
+        source: "saavn",
+      }));
+      set(s => ({ playlistSongs: { ...s.playlistSongs, [playlistId]: standardized } }));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, "Failed to load collection tracks"));
+      throw err;
+    }
   },
 
-  addSongToPlaylist: async (playlistId, song) => {
+  addSongToPlaylist: async (playlistId, song, options = {}) => {
+    const { silent = false } = options;
     const standardized = {
       id: song.id,
       title: song.title,
@@ -166,6 +198,10 @@ export const useLibraryStore = create((set, get) => ({
         thumbnail_url: song.thumbnail,
         duration_seconds: song.duration,
       });
+      if (!silent) {
+        const pl = get().playlists.find(p => p.id === playlistId);
+        toast.success(pl?.name ? `Added to "${pl.name}"` : "Added to collection");
+      }
     } catch (err) {
       set(s => ({
         playlistSongs: {
@@ -174,11 +210,14 @@ export const useLibraryStore = create((set, get) => ({
         }
       }));
       console.error("Failed to add song to playlist:", err);
+      if (!silent) toast.error(getApiErrorMessage(err, "Failed to add song to collection"));
+      throw err;
     }
   },
 
   removeSongFromPlaylist: async (playlistId, id) => {
     const prev = get().playlistSongs[playlistId] || [];
+    const target = prev.find(s => s.id === id);
     set(s => ({
       playlistSongs: {
         ...s.playlistSongs,
@@ -187,6 +226,7 @@ export const useLibraryStore = create((set, get) => ({
     }));
     try {
       await api.delete(`/api/library/playlists/${playlistId}/songs/${id}`);
+      toast.info(target?.title ? `Removed "${target.title}" from collection` : "Removed from collection");
     } catch (err) {
       set(s => ({
         playlistSongs: {
@@ -195,6 +235,7 @@ export const useLibraryStore = create((set, get) => ({
         }
       }));
       console.error("Failed to remove song:", err);
+      toast.error(getApiErrorMessage(err, "Failed to remove song"));
     }
   },
 }));

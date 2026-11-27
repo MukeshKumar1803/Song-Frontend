@@ -120,4 +120,12 @@ export function clearAuthAndRedirect() {
   window.location.href = "/login";
 }
 
+// ── Shared error message extractor ──────────────────────────────────────────
+export function getApiErrorMessage(err, fallback = "Something went wrong") {
+  const serverMsg = err?.response?.data?.error || err?.response?.data?.message;
+  if (typeof serverMsg === "string" && serverMsg.trim()) return serverMsg.trim();
+  if (!err?.response) return "Network error — check your connection";
+  return fallback;
+}
+
 export default api;
