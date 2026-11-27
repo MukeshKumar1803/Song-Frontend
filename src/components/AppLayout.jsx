@@ -1,13 +1,7 @@
 import { useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Player from "./Player";
-import HomePage from "../pages/HomePage";
-import SearchPage from "../pages/SearchPage";
-import LibraryPage from "../pages/LibraryPage";
-import LikedPage from "../pages/LikedPage";
-import SettingsPage from "../pages/SettingsPage";
-import NotFoundPage from "../pages/NotFoundPage";
 import { applyTheme } from "../utils/theme";
 import { useViewport } from "../hooks/useViewport";
 
@@ -55,14 +49,7 @@ export default function AppLayout() {
           zIndex: 1
         }}>
           <div className="fade-in">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/search" element={<SearchPage />} />
-              <Route path="/library" element={<LibraryPage />} />
-              <Route path="/liked" element={<LikedPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+            <Outlet />
           </div>
         </main>
       </div>

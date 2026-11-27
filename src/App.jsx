@@ -4,11 +4,14 @@ import { useAuthStore } from "./store/authStore";
 import AppLayout from "./components/AppLayout";
 import ToastContainer from "./components/ToastContainer";
 import AuthPage from "./pages/AuthPage";
+import HomePage from "./pages/HomePage";
+import SearchPage from "./pages/SearchPage";
+import LibraryPage from "./pages/LibraryPage";
+import LikedPage from "./pages/LikedPage";
+import SettingsPage from "./pages/SettingsPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { unlockAudioSession } from "./utils/audioSession";
-
-const PROTECTED_PATHS = ["/", "/search", "/library", "/liked", "/settings"];
 
 export default function App() {
   const { token, loading, fetchMe } = useAuthStore();
@@ -66,11 +69,16 @@ export default function App() {
         <Route path="/login" element={<AuthPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         {/* Protected app routes */}
-        {PROTECTED_PATHS.map((path) => (
-          <Route key={path} path={path} element={token ? <AppLayout /> : <AuthPage />} />
-        ))}
-        {/* Fallback 404 (logged-in users get AppLayout shell + NotFoundPage) */}
-        <Route path="*" element={token ? <AppLayout /> : <NotFoundPage standalone />} />
+        <Route element={token ? <AppLayout /> : <AuthPage />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/library" element={<LibraryPage />} />
+          <Route path="/liked" element={<LikedPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          {token && <Route path="*" element={<NotFoundPage />} />}
+        </Route>
+        {/* Fallback 404 for unauthenticated visitors */}
+        {!token && <Route path="*" element={<NotFoundPage standalone />} />}
       </Routes>
     </BrowserRouter>
   );

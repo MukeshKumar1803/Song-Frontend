@@ -151,7 +151,7 @@ export default function Player() {
       {/* ── Full Screen Player ── */}
       {showFullScreen && (
         <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "var(--bg-void)", overflowY: "auto", overflowX: "hidden" }}>
-          <div style={{ position: "fixed", inset: 0, backgroundImage: `url(${currentSong.thumbnail})`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(80px) brightness(0.2) saturate(0)", transform: "scale(1.2)", zIndex: 0 }} />
+          <div style={{ position: "fixed", inset: 0, backgroundImage: `url(${currentSong.thumbnail})`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(80px) brightness(0.2) saturate(0)", transform: "scale(1.2)", pointerEvents: "none", zIndex: 0 }} />
 
           <div style={{ position: "relative", zIndex: 1, minHeight: "100%", display: "flex", flexDirection: "column", padding: isMobile ? "calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))" : "32px" }}>
             {/* Header */}

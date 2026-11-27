@@ -20,13 +20,27 @@ export default function Sidebar() {
         position: "fixed", bottom: 0, left: 0, right: 0,
         display: "flex", justifyContent: "space-around", alignItems: "center",
         gap: "2px",
-        padding: "10px 8px calc(14px + env(safe-area-inset-bottom))",
-        zIndex: 100,
+        padding: "0 8px env(safe-area-inset-bottom)",
+        zIndex: 200,
         borderRadius: "20px 20px 0 0",
         background: "var(--bg-surface)",
       }}>
         {NAV.map(({ to, icon, label }) => (
-          <NavLink key={to} to={to} end={to === "/"} style={{ flex: 1, minWidth: 0, textDecoration: "none" }}>
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/"}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              textDecoration: "none",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "10px 0 14px",
+              touchAction: "manipulation",
+            }}
+          >
             {({ isActive }) => (
               <span style={{
                 display: "flex", flexDirection: "column", alignItems: "center", gap: "4px",

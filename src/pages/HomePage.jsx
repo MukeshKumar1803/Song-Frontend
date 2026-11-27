@@ -82,7 +82,7 @@ export default function HomePage() {
             minWidth: 0,
           }}>
             {/* Background Glow */}
-            <div style={{ position: "absolute", top: "-50%", left: "-20%", width: "100%", height: "200%", background: "radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%)", zIndex: 0 }} />
+            <div style={{ position: "absolute", top: "-50%", left: "-20%", width: "100%", height: "200%", background: "radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
 
             <img src={currentSong.thumbnail} alt="" style={{ width: isMobile ? "80px" : "120px", height: isMobile ? "80px" : "120px", borderRadius: "16px", objectFit: "cover", zIndex: 1, boxShadow: "0 20px 40px rgba(0,0,0,0.4)", border: "1px solid var(--border-thin)", flexShrink: 0 }} />
             <div style={{ flex: 1, minWidth: 0, zIndex: 1 }}>
