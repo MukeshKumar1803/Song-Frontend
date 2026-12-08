@@ -1,57 +1,25 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 import { usePlayerStore } from "../store/playerStore";
 import { useLibraryStore } from "../store/libraryStore";
 import SongCard from "../components/SongCard";
 import EmptyState from "../components/EmptyState";
-import AlertBanner from "../components/AlertBanner";
-import api, { getApiErrorMessage } from "../utils/api";
-import { saavnToSong } from "../utils/saavn";
 import { useViewport } from "../hooks/useViewport";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 
 export default function HomePage() {
   useDocumentMeta(
     "Home – Song",
-    "Your personal music stream — recommendations, recent plays, up next, and collected tracks."
+    "Your personal music stream — recent plays, up next, and collected tracks."
   );
   const navigate = useNavigate();
   const { user } = useAuthStore();
   const { history, queue, currentSong } = usePlayerStore();
   const { likedSongs } = useLibraryStore();
-  const [recommended, setRecommended] = useState([]);
-  const [loadingRec, setLoadingRec] = useState(false);
-  const [recError, setRecError] = useState("");
   const { isCompact, isMobile, isWide } = useViewport();
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-
-  // Fetch recommendations based on most recent history
-  useEffect(() => {
-    const fetchRec = async () => {
-      const seed = history[0] || likedSongs[0];
-      if (!seed) return;
-
-      setLoadingRec(true);
-      setRecError("");
-      try {
-        const { data } = await api.get(`/api/saavn/songs/${seed.id}/suggestions?limit=15`);
-        if (data.success && data.data) {
-          setRecommended(data.data.map(saavnToSong).slice(0, 10));
-        }
-      } catch (e) {
-        console.error("Home suggestions failed:", e);
-        setRecError(getApiErrorMessage(e, "Could not load recommendations right now."));
-      } finally { setLoadingRec(false); }
-    };
-
-    // Only fetch if we haven't loaded recommendations for this session yet
-    if (recommended.length === 0) {
-      fetchRec();
-    }
-  }, [history[0]?.id, likedSongs[0]?.id]); // Only re-run if the seed changes AND we have no recs
 
   return (
     <div className="page-container">
@@ -61,13 +29,6 @@ export default function HomePage() {
           {greeting}{user?.username ? `, ${user.username}` : ""}
         </h1>
       </header>
-
-      <AlertBanner
-        type="error"
-        message={recError}
-        onDismiss={() => setRecError("")}
-        style={{ marginBottom: "20px" }}
-      />
 
       {/* Now Playing Hero */}
       {currentSong && (
@@ -102,16 +63,6 @@ export default function HomePage() {
       <div style={{ display: "grid", gridTemplateColumns: isWide ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)", gap: "var(--section-gap)" }}>
         {/* Left Column */}
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--section-gap)", minWidth: 0 }}>
-          {/* Recommended */}
-          {recommended.length > 0 && (
-            <section style={{ minWidth: 0 }}>
-              <h2 className="section-eyebrow" style={{ marginBottom: "12px" }}>Selected For You</h2>
-              <div style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}>
-                {recommended.slice(0, 6).map((song, i) => <SongCard key={song.id} song={song} index={i} />)}
-              </div>
-            </section>
-          )}
-
           {/* Recently Played */}
           {history.length > 0 && (
             <section style={{ minWidth: 0 }}>
@@ -150,7 +101,7 @@ export default function HomePage() {
       </div>
 
       {/* Empty state */}
-      {!currentSong && history.length === 0 && likedSongs.length === 0 && recommended.length === 0 && !loadingRec && (
+      {!currentSong && history.length === 0 && likedSongs.length === 0 && queue.length === 0 && (
         <EmptyState
           watermark="VOID"
           title="Welcome to the void."
