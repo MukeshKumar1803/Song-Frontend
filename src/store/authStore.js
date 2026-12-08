@@ -22,11 +22,15 @@ const decodeToken = (token) => {
 // ── Init: restore session from localStorage ──────────────────────────────────
 const storedToken = localStorage.getItem("access_token");
 const storedUser = storedToken ? decodeToken(storedToken) : null;
+const initialToken = storedUser ? storedToken : null;
+if (storedToken && !storedUser) {
+  localStorage.removeItem("access_token");
+}
 
 export const useAuthStore = create((set, get) => ({
   user: storedUser,
-  token: storedToken,
-  loading: true,
+  token: initialToken,
+  loading: false,
 
   setToken: (token) => {
     if (token) {

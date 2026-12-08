@@ -11,3 +11,9 @@ test("HomePage does not fetch suggestions or render Selected For You", () => {
   assert.equal(src.includes("Selected For You"), false);
   assert.equal(src.includes("recommended"), false);
 });
+
+test("authStore initializes loading: false and guards malformed tokens", () => {
+  const src = fs.readFileSync(path.join(root, "src/store/authStore.js"), "utf8");
+  assert.match(src, /const initialToken = storedUser \? storedToken : null;/);
+  assert.match(src, /loading:\s*false/);
+});
