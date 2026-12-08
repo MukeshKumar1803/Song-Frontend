@@ -84,3 +84,13 @@ test("A11y contrast tokens and Player/SongCard/LikeButton aria-labels are config
   const like = fs.readFileSync(path.join(root, "src/components/LikeButton.jsx"), "utf8");
   assert.match(like, /aria-label=\{liked \? `Unlike \$\{song\.title\}` : `Like \$\{song\.title\}`\}/);
 });
+
+test("robots.txt exists, states private/no-AI policy, blocks AI bots, and keeps * crawlable", () => {
+  const robots = fs.readFileSync(path.join(root, "public/robots.txt"), "utf8");
+  assert.match(robots, /private/i);
+  assert.match(robots, /no ai/i);
+  for (const bot of ["GPTBot", "CCBot", "Google-Extended", "ClaudeBot", "anthropic-ai", "Bytespider", "PerplexityBot"]) {
+    assert.match(robots, new RegExp(`User-agent:\\s*${bot}\\r?\\nDisallow:\\s*/`));
+  }
+  assert.match(robots, /User-agent:\s*\*\r?\nAllow:\s*\//);
+});
