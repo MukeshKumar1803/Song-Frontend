@@ -94,3 +94,35 @@ test("robots.txt exists, states private/no-AI policy, blocks AI bots, and keeps 
   }
   assert.match(robots, /User-agent:\s*\*\r?\nAllow:\s*\//);
 });
+
+import { decodeToken } from "../src/utils/jwt.js";
+
+test("decodeToken handles base64url JWTs with -/_ and UTF-8, and rejects missing sub or malformed tokens", () => {
+  const encodeBase64Url = (obj) =>
+    Buffer.from(JSON.stringify(obj), "utf8")
+      .toString("base64")
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+
+  // Payload crafted to include '-' / '_' in base64url and UTF-8 characters
+  const token = `hdr.${encodeBase64Url({
+    sub: "user-123_abc",
+    email: "a+b@example.com",
+    user_metadata: { username: "Mk_?>~🎵" },
+  })}.sig`;
+  const decoded = decodeToken(token);
+  assert.deepEqual(decoded, {
+    id: "user-123_abc",
+    email: "a+b@example.com",
+    username: "Mk_?>~🎵",
+  });
+
+  // Rejects empty {} payload (missing sub) and malformed strings
+  assert.equal(decodeToken(`hdr.${encodeBase64Url({})}.sig`), null);
+  assert.equal(decodeToken("not-a-jwt"), null);
+  assert.equal(decodeToken(null), null);
+
+  const authSrc = fs.readFileSync(path.join(root, "src/store/authStore.js"), "utf8");
+  assert.match(authSrc, /from "\.\.\/utils\/jwt"/);
+});

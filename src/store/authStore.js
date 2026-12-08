@@ -1,21 +1,7 @@
 import { create } from "zustand";
 import api, { clearAuthAndRedirect } from "../utils/api";
+import { decodeToken } from "../utils/jwt";
 import { useLibraryStore } from "./libraryStore";
-
-// ── JWT helpers ──────────────────────────────────────────────────────────────
-
-const decodeToken = (token) => {
-  try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return {
-      id: payload.sub,
-      email: payload.email,
-      username: payload.user_metadata?.username,
-    };
-  } catch {
-    return null;
-  }
-};
 
 
 
