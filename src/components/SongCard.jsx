@@ -4,6 +4,7 @@ import { usePlayerStore } from "../store/playerStore";
 import LikeButton from "./LikeButton";
 import { useLibraryStore } from "../store/libraryStore";
 import { useViewport } from "../hooks/useViewport";
+import { getSmallThumbnail } from "../utils/saavn";
 
 function formatDuration(s) {
   if (!s) return "";
@@ -145,7 +146,7 @@ export default function SongCard({ song, index, onRemove }) {
           {isActive && isPlaying ? ">" : (index != null ? index + 1 : "#")}
         </div>
 
-        <img src={song.thumbnail} alt="" style={{ width: isCompact ? "44px" : "48px", height: isCompact ? "44px" : "48px", borderRadius: "10px", objectFit: "cover", border: "1px solid var(--border-thin)", flexShrink: 0 }} />
+        <img src={getSmallThumbnail(song)} alt="" loading="lazy" decoding="async" style={{ width: isCompact ? "44px" : "48px", height: isCompact ? "44px" : "48px", borderRadius: "10px", objectFit: "cover", border: "1px solid var(--border-thin)", flexShrink: 0 }} />
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="text-body-sm truncate-line" style={{ fontWeight: 700, color: isActive ? "white" : "var(--text-primary)" }}>

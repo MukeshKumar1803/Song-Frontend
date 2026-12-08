@@ -4,6 +4,7 @@ import { usePlayerStore } from "../store/playerStore";
 import { BottomSheet } from "./SongCard";
 import EmptyState from "./EmptyState";
 import { useViewport } from "../hooks/useViewport";
+import { getSmallThumbnail } from "../utils/saavn";
 
 const formatTime = (s) => {
   if (!s || isNaN(s)) return "0:00";
@@ -292,7 +293,7 @@ const DraggableQueue = ({ queue, removeFromQueue, moveQueueItem, playFromQueue, 
     <div style={{ overflowY: "auto", flex: 1, minWidth: 0 }}>
       {queue.map((song, i) => (
         <div key={`${song.id}-${i}`} className="stitch-bottom" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 0", cursor: "pointer", minWidth: 0 }} onClick={() => playFromQueue(i)}>
-          <img src={song.thumbnail} alt="" style={{ width: "40px", height: "40px", borderRadius: "8px", objectFit: "cover", flexShrink: 0 }} />
+          <img src={getSmallThumbnail(song)} alt="" loading="lazy" decoding="async" style={{ width: "40px", height: "40px", borderRadius: "8px", objectFit: "cover", flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div className="text-body-sm truncate-line" style={{ fontWeight: 600, color: "white" }}>{song.title}</div>
             <div className="text-meta truncate-line" style={{ color: "var(--text-muted)", textTransform: "uppercase" }}>{song.artist}</div>

@@ -26,3 +26,38 @@ test("index.html loads Google Fonts non-blockingly and sw.js bypasses gstatic.co
   const sw = fs.readFileSync(path.join(root, "public/sw.js"), "utf8");
   assert.match(sw, /url\.hostname\.includes\("gstatic\.com"\)/);
 });
+
+import { saavnToSong, getSmallThumbnail } from "../src/utils/saavn.js";
+
+test("saavnToSong and getSmallThumbnail return 150x150 for list views while preserving 500x500", () => {
+  const mapped = saavnToSong({
+    id: "abc",
+    name: "Track",
+    duration: "200",
+    artists: { primary: [{ name: "Artist" }] },
+    image: [
+      { quality: "50x50", url: "https://c.saavncdn.com/1/x-50x50.jpg" },
+      { quality: "150x150", url: "https://c.saavncdn.com/1/x-150x150.jpg" },
+      { quality: "500x500", url: "https://c.saavncdn.com/1/x-500x500.jpg" },
+    ],
+  });
+  assert.equal(mapped.thumbnail, "https://c.saavncdn.com/1/x-500x500.jpg");
+  assert.equal(mapped.thumbnailSmall, "https://c.saavncdn.com/1/x-150x150.jpg");
+
+  assert.equal(
+    getSmallThumbnail({ thumbnail: "https://c.saavncdn.com/1/x-500x500.webp" }),
+    "https://c.saavncdn.com/1/x-150x150.webp"
+  );
+  assert.equal(
+    getSmallThumbnail({ thumbnail: "https://example.com/cover-500x500.jpg" }),
+    "https://example.com/cover-500x500.jpg"
+  );
+  assert.equal(getSmallThumbnail(null), "");
+
+  const cardSrc = fs.readFileSync(path.join(root, "src/components/SongCard.jsx"), "utf8");
+  assert.match(cardSrc, /getSmallThumbnail\(song\)/);
+  assert.match(cardSrc, /loading="lazy"/);
+
+  const playerSrc = fs.readFileSync(path.join(root, "src/components/Player.jsx"), "utf8");
+  assert.match(playerSrc, /getSmallThumbnail\(song\)/);
+});
