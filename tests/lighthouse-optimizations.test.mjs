@@ -17,3 +17,12 @@ test("authStore initializes loading: false and guards malformed tokens", () => {
   assert.match(src, /const initialToken = storedUser \? storedToken : null;/);
   assert.match(src, /loading:\s*false/);
 });
+
+test("index.html loads Google Fonts non-blockingly and sw.js bypasses gstatic.com", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /fonts\.googleapis\.com\/css2[^>]*media="print"[^>]*onload="this\.media='all'"/);
+  assert.match(html, /<noscript>[\s\S]*fonts\.googleapis\.com\/css2[\s\S]*<\/noscript>/);
+
+  const sw = fs.readFileSync(path.join(root, "public/sw.js"), "utf8");
+  assert.match(sw, /url\.hostname\.includes\("gstatic\.com"\)/);
+});

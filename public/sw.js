@@ -1,4 +1,4 @@
-const CACHE = "song-v1";
+const CACHE = "song-v2";
 const PRECACHE = ["/", "/index.html"];
 
 self.addEventListener("install", (e) => {
@@ -26,6 +26,7 @@ self.addEventListener("fetch", (e) => {
     url.hostname.includes("ytimg") ||
     url.hostname.includes("googlevideo") ||
     url.hostname.includes("googleapis") ||
+    url.hostname.includes("gstatic.com") ||
     url.hostname.includes("supabase.co") ||
     url.hostname.includes("saavncdn.com") ||
     url.hostname.includes("jiosaavn") ||
