@@ -50,7 +50,7 @@ export default function Sidebar() {
                 transform: isActive ? "scale(1.06)" : "scale(1)",
               }}>
                 <span style={{ fontSize: "18px", lineHeight: 1, fontWeight: isActive ? 800 : 400 }}>{icon}</span>
-                <span style={{ fontSize: "10px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", opacity: isActive ? 1 : 0.6 }}>{label}</span>
+                <span style={{ fontSize: "10px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>{label}</span>
               </span>
             )}
           </NavLink>

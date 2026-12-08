@@ -168,12 +168,13 @@ export default function SongCard({ song, index, onRemove }) {
         </div>
 
         {onRemove && (
-          <button onClick={(e) => { e.stopPropagation(); onRemove(song.id); }}
+          <button onClick={(e) => { e.stopPropagation(); onRemove(song.id); }} aria-label={`Remove ${song.title}`}
             style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)", fontSize: "16px", lineHeight: 1, padding: isCompact ? "4px" : "8px", flexShrink: 0 }}>✕</button>
         )}
 
         <button
           onClick={(e) => { e.stopPropagation(); setShowSheet(true); }}
+          aria-label={`More options for ${song.title}`}
           style={{ background: "none", border: "none", color: "var(--text-muted)", fontSize: "18px", lineHeight: 1, padding: isCompact ? "4px" : "8px", cursor: "pointer", flexShrink: 0 }}
         >...</button>
       </div>

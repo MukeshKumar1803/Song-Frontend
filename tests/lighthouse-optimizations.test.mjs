@@ -61,3 +61,26 @@ test("saavnToSong and getSmallThumbnail return 150x150 for list views while pres
   const playerSrc = fs.readFileSync(path.join(root, "src/components/Player.jsx"), "utf8");
   assert.match(playerSrc, /getSmallThumbnail\(song\)/);
 });
+
+test("A11y contrast tokens and Player/SongCard/LikeButton aria-labels are configured", () => {
+  const css = fs.readFileSync(path.join(root, "src/index.css"), "utf8");
+  assert.match(css, /--text-muted:\s*rgba\(255,\s*255,\s*255,\s*0\.62\)/);
+
+  const theme = fs.readFileSync(path.join(root, "src/utils/theme.js"), "utf8");
+  assert.match(theme, /--text-muted",\s*"rgba\(255,\s*255,\s*255,\s*0\.62\)"/);
+  assert.match(theme, /--text-muted",\s*"rgba\(0,\s*0,\s*0,\s*0\.6\)"/);
+
+  const sidebar = fs.readFileSync(path.join(root, "src/components/Sidebar.jsx"), "utf8");
+  assert.equal(sidebar.includes("opacity: isActive ? 1 : 0.6"), false);
+
+  const player = fs.readFileSync(path.join(root, "src/components/Player.jsx"), "utf8");
+  assert.match(player, /aria-label=\{isPlaying \? "Pause" : "Play"\}/);
+  assert.match(player, /aria-label="Next track"/);
+  assert.match(player, /aria-label="Previous track"/);
+
+  const card = fs.readFileSync(path.join(root, "src/components/SongCard.jsx"), "utf8");
+  assert.match(card, /aria-label=\{`More options for \$\{song\.title\}`\}/);
+
+  const like = fs.readFileSync(path.join(root, "src/components/LikeButton.jsx"), "utf8");
+  assert.match(like, /aria-label=\{liked \? `Unlike \$\{song\.title\}` : `Like \$\{song\.title\}`\}/);
+});

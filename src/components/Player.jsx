@@ -135,11 +135,11 @@ export default function Player() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
-            <button onClick={togglePlay} disabled={saavnUnavailable}
+            <button onClick={togglePlay} disabled={saavnUnavailable} aria-label={isPlaying ? "Pause" : "Play"}
               style={{ background: "white", border: "none", color: "black", borderRadius: "50%", width: "36px", height: "36px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: "10px", opacity: saavnUnavailable ? 0.3 : 1 }}>
               {isPlaying ? <Icons.Pause /> : <Icons.Play />}
             </button>
-            <button onClick={nextSong} style={{ ...btn("var(--text-secondary)"), width: "32px", height: "32px" }}><Icons.Next /></button>
+            <button onClick={nextSong} aria-label="Next track" style={{ ...btn("var(--text-secondary)"), width: "32px", height: "32px" }}><Icons.Next /></button>
           </div>
         </div>
 
@@ -157,11 +157,11 @@ export default function Player() {
           <div style={{ position: "relative", zIndex: 1, minHeight: "100%", display: "flex", flexDirection: "column", padding: isMobile ? "calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))" : "32px" }}>
             {/* Header */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: isMobile ? "16px" : "32px" }}>
-              <button onClick={() => setShowFullScreen(false)} style={{ ...btn(), width: "44px", height: "44px", background: "rgba(255,255,255,0.05)", border: "1px solid var(--border-thin)" }}><Icons.ChevronDown /></button>
+              <button onClick={() => setShowFullScreen(false)} aria-label="Minimize player" style={{ ...btn(), width: "44px", height: "44px", background: "rgba(255,255,255,0.05)", border: "1px solid var(--border-thin)" }}><Icons.ChevronDown /></button>
               <div style={{ textAlign: "center" }}>
                 <div className="section-eyebrow">Current Playback</div>
               </div>
-              <button onClick={() => setShowMenu(true)} style={{ ...btn(), width: "44px", height: "44px", fontSize: "20px" }}>⋮</button>
+              <button onClick={() => setShowMenu(true)} aria-label="Song options" style={{ ...btn(), width: "44px", height: "44px", fontSize: "20px" }}>⋮</button>
             </div>
 
             <div style={{ flex: 1, display: "flex", flexDirection: isWide ? "row" : "column", gap: isMobile ? "20px" : "48px", alignItems: "center", justifyContent: "center", minHeight: 0, minWidth: 0 }}>
@@ -186,21 +186,21 @@ export default function Player() {
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: isCompact ? "16px" : "32px", margin: isMobile ? "20px 0" : "28px 0" }}>
-                    <button onClick={prevSong} style={{ ...btn(), width: "48px", height: "48px" }}><Icons.Prev /></button>
-                    <button onClick={togglePlay} disabled={saavnUnavailable}
+                    <button onClick={prevSong} aria-label="Previous track" style={{ ...btn(), width: "48px", height: "48px" }}><Icons.Prev /></button>
+                    <button onClick={togglePlay} disabled={saavnUnavailable} aria-label={isPlaying ? "Pause" : "Play"}
                       style={{ background: "white", color: "black", border: "none", borderRadius: "50%", width: isMobile ? "64px" : "80px", height: isMobile ? "64px" : "80px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px", boxShadow: "0 0 40px rgba(255,255,255,0.2)", flexShrink: 0 }}>
                       {isPlaying ? <Icons.Pause /> : <Icons.Play />}
                     </button>
-                    <button onClick={nextSong} style={{ ...btn(), width: "48px", height: "48px" }}><Icons.Next /></button>
+                    <button onClick={nextSong} aria-label="Next track" style={{ ...btn(), width: "48px", height: "48px" }}><Icons.Next /></button>
                   </div>
 
                   <div className="stitch-top" style={{ paddingTop: isMobile ? "16px" : "24px", display: "flex", justifyContent: "space-between", alignItems: "center", minWidth: 0 }}>
-                    <button onClick={toggleShuffle} style={{ ...btn(shuffle ? "white" : "var(--text-muted)"), width: "40px", height: "40px" }}><Icons.Shuffle /></button>
+                    <button onClick={toggleShuffle} aria-label={shuffle ? "Disable shuffle" : "Enable shuffle"} style={{ ...btn(shuffle ? "white" : "var(--text-muted)"), width: "40px", height: "40px" }}><Icons.Shuffle /></button>
                     <div style={{ flex: 1, minWidth: 0, margin: isCompact ? "0 12px" : "0 24px", display: "flex", alignItems: "center", gap: "10px" }}>
                       <div style={{ width: "16px", height: "16px", color: "var(--text-muted)", flexShrink: 0 }}><Icons.Volume level={volume} /></div>
-                      <input type="range" min="0" max="1" step="0.01" value={volume} onChange={e => setVolume(parseFloat(e.target.value))} style={{ flex: 1, minWidth: 0, width: "100%" }} />
+                      <input type="range" min="0" max="1" step="0.01" value={volume} aria-label="Volume" onChange={e => setVolume(parseFloat(e.target.value))} style={{ flex: 1, minWidth: 0, width: "100%" }} />
                     </div>
-                    <button onClick={toggleRepeat} style={{ ...btn(repeat !== "none" ? "white" : "var(--text-muted)"), width: "40px", height: "40px" }}><Icons.Repeat mode={repeat} /></button>
+                    <button onClick={toggleRepeat} aria-label={`Repeat mode: ${repeat}`} style={{ ...btn(repeat !== "none" ? "white" : "var(--text-muted)"), width: "40px", height: "40px" }}><Icons.Repeat mode={repeat} /></button>
                   </div>
                 </div>
 
@@ -268,7 +268,7 @@ const ProgressBar = ({ progress, duration, onSeekStart, onSeekChange, onSeekEnd,
       <div style={{ height: "4px", background: "rgba(255,255,255,0.1)", borderRadius: "2px" }}>
         <div style={{ height: "100%", width: `${pct}%`, background: "white", borderRadius: "2px", boxShadow: "0 0 10px rgba(255,255,255,0.5)" }} />
       </div>
-      <input type="range" min="0" max={duration || 100} value={seeking ? seekValue : progress}
+      <input type="range" min="0" max={duration || 100} value={seeking ? seekValue : progress} aria-label="Seek track position"
         onMouseDown={onSeekStart} onTouchStart={onSeekStart}
         onChange={onSeekChange} onMouseUp={onSeekEnd} onTouchEnd={onSeekEnd}
         style={{ position: "absolute", top: "-8px", left: 0, width: "100%", opacity: 0, cursor: "pointer", height: "20px", margin: 0 }} />
@@ -298,7 +298,7 @@ const DraggableQueue = ({ queue, removeFromQueue, moveQueueItem, playFromQueue, 
             <div className="text-body-sm truncate-line" style={{ fontWeight: 600, color: "white" }}>{song.title}</div>
             <div className="text-meta truncate-line" style={{ color: "var(--text-muted)", textTransform: "uppercase" }}>{song.artist}</div>
           </div>
-          <button onClick={(e) => { e.stopPropagation(); removeFromQueue(i); }} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.3)", padding: "8px", cursor: "pointer", flexShrink: 0 }}>✕</button>
+          <button onClick={(e) => { e.stopPropagation(); removeFromQueue(i); }} aria-label={`Remove ${song.title} from queue`} style={{ background: "none", border: "none", color: "var(--text-muted)", padding: "8px", cursor: "pointer", flexShrink: 0 }}>✕</button>
         </div>
       ))}
     </div>

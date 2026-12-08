@@ -18,7 +18,7 @@ export const applyTheme = (theme = getStoredTheme()) => {
     root.style.setProperty("--border-thin", "rgba(255, 255, 255, 0.15)");
     root.style.setProperty("--text-primary", "#ffffff");
     root.style.setProperty("--text-secondary", "rgba(255, 255, 255, 0.7)");
-    root.style.setProperty("--text-muted", "rgba(255, 255, 255, 0.4)");
+    root.style.setProperty("--text-muted", "rgba(255, 255, 255, 0.62)");
   } else {
     root.style.setProperty("--bg-void", "#ffffff");
     root.style.setProperty("--bg-surface", "rgba(250, 250, 250, 0.9)");
@@ -26,6 +26,6 @@ export const applyTheme = (theme = getStoredTheme()) => {
     root.style.setProperty("--border-thin", "rgba(0, 0, 0, 0.15)");
     root.style.setProperty("--text-primary", "#000000");
     root.style.setProperty("--text-secondary", "rgba(0, 0, 0, 0.7)");
-    root.style.setProperty("--text-muted", "rgba(0, 0, 0, 0.4)");
+    root.style.setProperty("--text-muted", "rgba(0, 0, 0, 0.6)");
   }
 };

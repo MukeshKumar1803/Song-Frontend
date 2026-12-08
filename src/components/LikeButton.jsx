@@ -12,7 +12,7 @@ export default function LikeButton({ song, size = 18 }) {
   };
 
   return (
-    <button onClick={toggle} title={liked ? "Unlike" : "Like"} style={{
+    <button onClick={toggle} title={liked ? "Unlike" : "Like"} aria-label={liked ? `Unlike ${song.title}` : `Like ${song.title}`} style={{
       background: "none", border: "none", cursor: "pointer",
       color: liked ? "var(--accent)" : "var(--text-muted)",
       fontSize: `${size}px`, padding: "4px",
